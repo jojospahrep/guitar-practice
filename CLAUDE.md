@@ -29,6 +29,8 @@ Daily blocks (30 min / 15 min):
 
 Behaviour to keep:
 - Space bar starts/pauses the timer, except while typing in a field.
+- When a block's time is up, a chime plays and the timer and metronome stop.
+  The next block is cued but never starts by itself; I press play or space.
 - Play starts the metronome at the block's tempo: warm-up 90; ladder 2
   levels below my last logged best (minimum 50); muting 80, clicking on 2
   and 4; fretboard off; focus 60 on arpeggio days, otherwise off.
@@ -76,6 +78,8 @@ fretboard diagrams are Claude's. 16ths on the ladder are a guess.
   Tab). Space then always runs the timer; pause a video by clicking it.
 - Phone widths 360 and 375 px (emulated): no sideways overflow, all block
   names fit the header LCD, 15/30 min buttons are 44 px tall.
+- iPhone 17 simulator (iOS 26.5 Safari): Practice tab layout, timer and
+  tempo display work. A screen-lock test there was inconclusive.
 
 Not tested yet:
 - A real phone: metronome sound, and whether the timer keeps going when the

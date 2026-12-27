@@ -477,8 +477,10 @@ function blockClick(i){
 }
 function click(){if(!T.run)return;const c=blockClick(T.i);if(!c){if(M.on)metro(false);return}setAcc(c[1]);setB(c[0]);if(!M.on)metro(true)}
 function finish(){const d=td(),L=LEN[S.len];if(!d.done.includes(T.i)){d.done.push(T.i);d.mins=(d.mins||0)+L[T.i]}save();chime();
- if(T.i>=NB-1){stop();T.left=0;stats();paint('Session done');return}
- T.i++;T.left=L[T.i]*60;click();paint()}
+ stop();
+ if(T.i>=NB-1){T.left=0;stats();paint('Session done');return}
+ /* cue the next block but wait for me to press play */
+ T.i++;T.left=L[T.i]*60;paint()}
 function tick(){if(--T.left<=0){T.left=0;finish()}else paint()}
 $('go').onclick=()=>{ac();if(T.run)stop();else{if(T.left<=0)T.left=LEN[S.len][T.i]*60;T.run=true;T.h=setInterval(tick,1000);click()}paint()};
 addEventListener('keydown',e=>{
