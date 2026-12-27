@@ -52,8 +52,7 @@ Behaviour to keep:
 - Lizzie Skevington, topics: https://www.youtube.com/shorts/0H9T8gRdYig
 
 Not from the videos: the 6-week steps, day order, block lengths and
-fretboard diagrams are Claude's. 16ths on the ladder and Daniel's 1:55 video
-start are guesses.
+fretboard diagrams are Claude's. 16ths on the ladder are a guess.
 
 # Code notes
 - Main data near the top of the script: LEN (block minutes), ROT (focus by
@@ -70,19 +69,17 @@ start are guesses.
 - YouTube: all 7 videos play, none autoplay, and each opens at its set start
   second. YouTube sometimes shows an ad first. Test over http(s), not
   file://, because embeds can fail there.
-- Daniel's 1:55 start is early: at 1:55 he is still talking. The on-screen
-  pairs demo starts at about 2:42.
-
-Known issues, not fixed yet:
-- Space bar after clicking a video controls the video, not the timer.
-  Clicking an empty part of the page gives it back to the timer.
-- At 375 px wide the header LCD clips the start of "Warm-up 1-2".
-- The 15/30 min buttons are only 26 px tall, small for a thumb.
+- Daniel's start was moved from 1:55 to 2:40, just before the on-screen
+  pairs demo.
+- Space bar: a clicked video would keep the keyboard, so the page takes it
+  back within 0.3 s (not in fullscreen, or if the video was reached with
+  Tab). Space then always runs the timer; pause a video by clicking it.
+- Phone widths 360 and 375 px (emulated): no sideways overflow, all block
+  names fit the header LCD, 15/30 min buttons are 44 px tall.
 
 Not tested yet:
-- A real phone. Only phone emulation at 375 px: no sideways overflow on any
-  tab. Still to check: metronome sound, and whether the timer keeps going
-  when the screen locks.
+- A real phone: metronome sound, and whether the timer keeps going when the
+  screen locks.
 
 # Possible next step (ask me first)
 The public site doesn't sync between devices. Suggest a simple option if I

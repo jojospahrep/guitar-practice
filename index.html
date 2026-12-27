@@ -43,7 +43,8 @@ a{color:#7fb8ff}.why{color:var(--sub);font-size:14px}
 .lcd b{font:700 26px/1.1 'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .lcd span{font-size:11px;font-weight:600;color:#2d4a69}
 .lcd .blk b{font:700 15px/1.5 Inter,sans-serif;max-width:14ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){.lcd>div{padding:4px 8px}.lcd b{font-size:20px}.lcd .k{display:none}.lcd{grid-template-columns:auto auto}}
+@media(max-width:560px){.bar{gap:8px}.transport{gap:4px}.transport button{width:44px}.lcd>div{padding:4px 6px}.lcd b{font-size:20px}.lcd .blk b{font-size:14px;max-width:100%}.lcd .k{display:none}.lcd{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:389px){.transport button{width:41px}.lcd .blk b{font-size:13px}}
 </style>
 <header class="bar">
   <div style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-self:start;min-width:0;max-width:100%"><nav class="tabs" aria-label="Sections"><a href="#practice">Practice</a><a href="#week">Week</a><a href="#fretboard">Fretboard</a><a href="#log">Log</a><a href="#about">About</a></nav><span id="sync" class="why" style="white-space:nowrap;font-size:12px">Local only</span></div>
@@ -68,7 +69,7 @@ a{color:#7fb8ff}.why{color:var(--sub);font-size:14px}
 .ruler{position:relative;font:500 12px 'JetBrains Mono',monospace;color:var(--sub)}
 .ruler i{position:absolute;top:0;bottom:0;border-left:1px solid #48484d;padding:8px 0 0 4px;font-style:normal}
 .lanes{position:relative}
-:root{--hw:220px}@media(max-width:640px){:root{--hw:124px}.thead .ctl{padding:0 4px}.thead .ctl .seg button{padding:0 5px;white-space:nowrap}}
+:root{--hw:220px}@media(max-width:640px){:root{--hw:124px}.thead{height:52px}.thead .ctl{padding:0 4px}.thead .ctl .seg button{padding:0 5px;white-space:nowrap;height:44px}}
 .lane{display:grid;grid-template-columns:var(--hw) minmax(0,1fr);height:58px;border-bottom:1px solid var(--edge);cursor:pointer}
 .lane:nth-child(even) .tl{background:var(--lane2)}
 .th{display:flex;align-items:center;gap:10px;padding:0 10px;background:linear-gradient(90deg,#303034,#2b2b2e);border-right:1px solid var(--edge);border:0;border-radius:0;min-height:0;box-shadow:none;text-align:left;width:100%}
@@ -403,7 +404,7 @@ const octDg=n=>{const e=((pcOf(n)-4+12)%12)||12,a=((pcOf(n)-9+12)%12)||12;
 const dgs=x=>`<div class="dgs">${x}</div>`;
 
 /* ---------- source videos: [id, start second, label] ---------- */
-const VID={warm:['J-vMFMHwpkQ',115,'Daniel Seriff: the pairs, from about 1:55'],speed:['ngw-XyB4zZ4',111,'Bernth: play-along ladder, from 1:51'],mute:['EOhjEGo604g',926,'Kazuki: muting drill, from 15:26'],
+const VID={warm:['J-vMFMHwpkQ',160,'Daniel Seriff: the pairs, from 2:40'],speed:['ngw-XyB4zZ4',111,'Bernth: play-along ladder, from 1:51'],mute:['EOhjEGo604g',926,'Kazuki: muting drill, from 15:26'],
  fret:['QCVEy1K0xw4',78,"Brandon D'Eon: octave shapes, from 1:18"],arp:['TK9VaZlZGUs',110,'Lizzie Skevington: arpeggios, from 1:50'],ear:['kmAK4tRmLec',0,'Andrew Clarke: chords by ear'],tri:['0H9T8gRdYig',0,'Lizzie Skevington: what she learnt first']};
 const vid=k=>{const v=VID[k];if(!v)return'';const u=`https://www.youtube.com/watch?v=${v[0]}${v[1]?'&t='+v[1]+'s':''}`;
  return SITE?`<div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?start=${v[1]}&rel=0" title="${esc(v[2])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="why">${esc(v[2])}</p>`:`<a class="vid" href="${u}">Watch it: ${esc(v[2])}</a>`};
@@ -487,6 +488,11 @@ addEventListener('keydown',e=>{
  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
  e.preventDefault();$('go').click();
 });
+/* a clicked video keeps the keyboard: hand it back so space still runs the timer (not in fullscreen, or if reached with Tab) */
+let tabbed=false;
+addEventListener('keydown',e=>{if(e.key==='Tab')tabbed=true});
+['pointermove','pointerdown'].forEach(n=>addEventListener(n,()=>{tabbed=false}));
+setInterval(()=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&!tabbed&&!document.fullscreenElement){a.blur();window.focus()}},300);
 $('skip').onclick=()=>{if(T.i<NB-1){T.i++;T.left=LEN[S.len][T.i]*60;click();paint()}};
 $('reset').onclick=()=>{stop();T.i=0;T.left=LEN[S.len][0]*60;paint()};
 function setLen(n){S.len=n;save();$('l15').setAttribute('aria-pressed',n==15);$('l30').setAttribute('aria-pressed',n==30);stop();T.i=0;T.left=LEN[n][0]*60;cards();paint();week()}
