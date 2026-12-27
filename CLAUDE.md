@@ -23,7 +23,10 @@ Daily blocks (30 min / 15 min):
   the neck. Not a scale.
 - Speed ladder 6 / 3: chromatic 1-2-3-4, 50 to 160 bpm in 10s, 16th notes.
 - Muting 3 / 2: funk strum on the G and B strings.
-- Fretboard 5 / 3: note of the day plus quiz, or chord tones on ear days.
+- Fretboard 5 / 3: pure memorisation, every day. One string, 12 random notes
+  against a stopwatch, each note in both places on that string (12 frets
+  apart), repeat. This replaced octave shapes, note of the day, the tap quiz
+  and chord tones on ear days. Don't add them back.
 - Focus 10 / 4: Mon/Thu triads, Tue/Fri ear and voicings, Wed/Sat
   arpeggios over Autumn Leaves, Sun review. 6-week progression.
 
@@ -48,13 +51,14 @@ Behaviour to keep:
 - Daniel Seriff, two-finger warm-up: https://youtu.be/J-vMFMHwpkQ
 - Bernth, speed ladder: https://youtu.be/ngw-XyB4zZ4
 - Kazuki, muting: https://youtu.be/EOhjEGo604g
-- Brandon D'Eon, fretboard: https://youtu.be/QCVEy1K0xw4
+- Brandon D'Eon, fretboard drill (from 1:29): https://youtu.be/7PMZWb6ZNJc
 - Andrew Clarke, chords by ear: https://youtu.be/kmAK4tRmLec
 - Lizzie Skevington, arpeggios: https://youtube.com/shorts/TK9VaZlZGUs
 - Lizzie Skevington, topics: https://www.youtube.com/shorts/0H9T8gRdYig
 
 Not from the videos: the 6-week steps, day order, block lengths and
-fretboard diagrams are Claude's. 16ths on the ladder are a guess.
+fretboard diagrams are Claude's, and so is the string of the day (low E first,
+one string a day). 16ths on the ladder are a guess.
 
 # Code notes
 - Tab icon: a guitar pick. favicon.svg is the source; favicon.png and
@@ -65,6 +69,10 @@ fretboard diagrams are Claude's. 16ths on the ladder are a guess.
   Block tempos: blockClick(). Card text: blocks().
 - SITE=true marks this public version. window.claude code is for a separate
   private copy inside Claude and does nothing here.
+- One-string drill: drills(), drawDrill(), drillGo(), state in DR. It shows in
+  the Fretboard card and the Fretboard tab. Best times per string are in
+  localStorage "gpd1-drill", separate from the log and not in the copy/paste
+  code. The Fretboard tab keeps a chord-tone view for looking things up.
 - Progress is in localStorage under "gpd1". Keep that key and its shape or
   I lose my log. The Log tab has a copy/paste code that moves progress
   between devices.

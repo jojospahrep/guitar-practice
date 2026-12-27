@@ -167,29 +167,28 @@ a{color:#7fb8ff}.why{color:var(--sub);font-size:14px}
 .cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--g,2px);background:linear-gradient(#f0ebe2,#a7a197);transform:translateY(-50%)}
 .cell span{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:800;color:#111}
 .cell.show span{background:var(--c,var(--sel));box-shadow:0 0 0 2px rgba(0,0,0,.35)}
-.cell.hit span{background:#5cc65a}.cell.miss span{background:#8a8077}
 .cell.ask::after{content:"";position:absolute;inset:4px 0;background:rgba(74,157,248,.22);pointer-events:none}
 .dots{height:22px;color:var(--sub);font:500 12px 'JetBrains Mono',monospace;text-align:center;padding-top:4px}
-#ask{font-size:17px;font-weight:800}#score,#chname{color:var(--sub)}#chname b{color:#fff;font-size:18px}
+#chname{color:var(--sub)}#chname b{color:#fff;font-size:18px}
 .key{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;color:var(--sub);font-size:14px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-details{margin-top:12px}summary{cursor:pointer;color:var(--sub);min-height:44px;display:flex;align-items:center}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;padding:0;list-style:none;margin:6px 0 0}
-.rules li{background:#1d1d20;border:1px solid #000;border-radius:10px;padding:10px 12px}.rules b{display:block;color:#fff}
+.drow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.drow .dgo{min-width:84px}
+.drow .dt{font:700 22px/1 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;min-width:4ch}
+.dn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px 0}
+.dn span{display:grid;place-items:center;min-height:46px;border-radius:6px;background:#1a1a1c;border:1px solid #000;font:700 18px 'JetBrains Mono',monospace;color:#55555b}
+.dn.on span{color:#fff;border-color:var(--c3)}
 </style>
 <section id="v-fretboard" class="pad" hidden><div class="wrap plug">
   <header>
     <h2>Fretboard</h2>
-    <select id="mode" aria-label="View"><option value="note">Find a note</option><option value="chord">Chord tones</option></select>
-    <span id="noteui"><select id="note" aria-label="Note"></select></span>
+    <select id="mode" aria-label="View"><option value="note">One string</option><option value="chord">Chord tones</option></select>
     <span id="chordui" hidden><select id="ckey" aria-label="Key"></select> <select id="cdeg" aria-label="Degree"></select> <select id="ctyp" aria-label="Chord type"><option value="3">Triad</option><option value="4">7th</option></select></span>
-    <button id="showall">Show all</button><button id="quiz">Start quiz</button>
+    <button id="showall">Show notes</button>
   </header>
   <div class="in">
-    <p style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:12px;align-items:baseline"><span id="ask"></span><span id="score"></span><span id="chname"></span></p>
+    <div class="drill" id="tabdrill"></div><p id="chname" style="margin:0 0 10px"></p>
     <div class="board"><div class="neck" id="neck"></div><div class="dots" id="dots"></div></div>
     <div class="key" id="ckeyleg" hidden><span><i style="background:#f05a4a"></i>Root</span><span><i style="background:#f2c230"></i>3rd</span><span><i style="background:#4a9df8"></i>5th</span><span><i style="background:#a26ef0"></i>7th</span><span>Any 3–4 dots within a hand span on adjacent strings make a voicing.</span></div>
-    <details><summary>Octave-shape rules (Brandon D'Eon)</summary><ul class="rules" id="rules"></ul></details>
   </div>
 </div></section>
 
@@ -245,10 +244,10 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--sub);min-height:44px;
   <div class="g3">
     <article style="--c:var(--c1)"><b>Speed and precision</b><p>Every day: Daniel Seriff's two-finger warm-up, then Bernth's chromatic speed ladder (50–160 bpm).</p></article>
     <article style="--c:var(--c2)"><b>Clean playing</b><p>Kazuki's funk muting drill on strings 2–3, with the click on 2 and 4.</p></article>
-    <article style="--c:var(--c4)"><b>Knowing the neck</b><p>Fretboard notes and chord tones, triads, arpeggios over Autumn Leaves, and chords by ear with better voicings.</p></article>
+    <article style="--c:var(--c4)"><b>Knowing the neck</b><p>Every note on one string against the clock, triads, arpeggios over Autumn Leaves, and chords by ear with better voicings.</p></article>
   </div>
   <p class="why">Songs and jamming happen outside this routine. This is the practice that makes them easier.</p>
-  <p id="src">Sources: Lizzie Skevington, <a href="https://youtube.com/shorts/TK9VaZlZGUs">How I Practice Guitar</a> and <a href="https://www.youtube.com/shorts/0H9T8gRdYig">How I Learnt to Play Guitar</a>; Brandon D'Eon, <a href="https://youtu.be/QCVEy1K0xw4">The Last Fretboard Video You'll Ever Need</a>; Bernth, <a href="https://youtu.be/ngw-XyB4zZ4">How To Build Guitar Speed FAST</a>; Andrew Clarke, <a href="https://youtu.be/kmAK4tRmLec">Find The Chords To Any Song</a>; Kazuki, <a href="https://youtu.be/EOhjEGo604g">15 Years of Guitar: The 5 Fundamentals That Actually Paid Off</a>; Daniel Seriff, <a href="https://youtu.be/J-vMFMHwpkQ">How to improve your speed SO FAST it feels ILLEGAL</a>. Progress is saved in this browser. Use the code on the Log tab to move it to another device.</p>
+  <p id="src">Sources: Lizzie Skevington, <a href="https://youtube.com/shorts/TK9VaZlZGUs">How I Practice Guitar</a> and <a href="https://www.youtube.com/shorts/0H9T8gRdYig">How I Learnt to Play Guitar</a>; Brandon D'Eon, <a href="https://youtu.be/7PMZWb6ZNJc">Wrong way VS Right way to Memorize the Fretboard</a>; Bernth, <a href="https://youtu.be/ngw-XyB4zZ4">How To Build Guitar Speed FAST</a>; Andrew Clarke, <a href="https://youtu.be/kmAK4tRmLec">Find The Chords To Any Song</a>; Kazuki, <a href="https://youtu.be/EOhjEGo604g">15 Years of Guitar: The 5 Fundamentals That Actually Paid Off</a>; Daniel Seriff, <a href="https://youtu.be/J-vMFMHwpkQ">How to improve your speed SO FAST it feels ILLEGAL</a>. Progress is saved in this browser. Use the code on the Log tab to move it to another device.</p>
 </div></section>
 </main>
 
@@ -259,7 +258,8 @@ const FLATN=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const FLATK=[5,10,3,8,1];
 const OPEN=[4,11,7,2,9,4],MIDI=[64,59,55,50,45,40];
 const SNAME=['e','B','G','D','A','E'];
-const CYCLE=['C','G','D','A','E','B','F','F#','C#','G#','D#','A#'];
+const LONGN=['high E','B','G','D','A','low E'];
+const strOf=i=>5-((i%6)+6)%6; /* string of the day: low E first */
 const PERMS=['1-2-3-4','1-2-4-3','1-3-2-4','1-3-4-2','1-4-2-3','4-3-2-1','2-4-1-3'];
 const DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DAYL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -400,13 +400,11 @@ const pairDg=p=>{const[a,b]=p.split('-').map(Number);return dg(`${p} from fret 5
 const ladDg=()=>dg('5-6-7-8 on every string, then back',[5,4,3,2,1,0].flatMap(s=>[1,2,3,4].map(k=>[s,4+k,k,'#3d8ef0'])));
 const muteDg=short=>dg('1. Index across both (any fret)',[[1,2,1,'#f2c230'],[2,2,1,'#f2c230']],{lo:1,nofret:1,mutes:[0,3,4,5]}).replace('stroke="#efe7d8" stroke-width="4"','stroke="#55555b" stroke-width="1.5"')
  +dg('2. Index and ring',[[2,5,1,'#f2c230'],[1,6,3,'#f2c230']],{lo:4,mutes:[0,3,4,5]})+(short?'':dg('3. Ring and middle',[[2,9,3,'#f2c230'],[1,8,2,'#f2c230']],{lo:7,mutes:[0,3,4,5]}));
-const octDg=n=>{const e=((pcOf(n)-4+12)%12)||12,a=((pcOf(n)-9+12)%12)||12;
- return dg(`${n} from low E: ${e}, ${e+2}, ${e+5}`,[[5,e,n,DC.R],[3,e+2,n,DC.R],[1,e+5,n,DC.R]],{lo:e})+dg(`${n} from A: ${a}, ${a+2}, ${a+5}`,[[4,a,n,DC.R],[2,a+2,n,DC.R],[0,a+5,n,DC.R]],{lo:a})};
 const dgs=x=>`<div class="dgs">${x}</div>`;
 
 /* ---------- source videos: [id, start second, label] ---------- */
 const VID={warm:['J-vMFMHwpkQ',160,'Daniel Seriff: the pairs, from 2:40'],speed:['ngw-XyB4zZ4',111,'Bernth: play-along ladder, from 1:51'],mute:['EOhjEGo604g',926,'Kazuki: muting drill, from 15:26'],
- fret:['QCVEy1K0xw4',78,"Brandon D'Eon: octave shapes, from 1:18"],arp:['TK9VaZlZGUs',110,'Lizzie Skevington: arpeggios, from 1:50'],ear:['kmAK4tRmLec',0,'Andrew Clarke: chords by ear'],tri:['0H9T8gRdYig',0,'Lizzie Skevington: what she learnt first']};
+ fret:['7PMZWb6ZNJc',89,"Brandon D'Eon: the drill, from 1:29"],arp:['TK9VaZlZGUs',110,'Lizzie Skevington: arpeggios, from 1:50'],ear:['kmAK4tRmLec',0,'Andrew Clarke: chords by ear'],tri:['0H9T8gRdYig',0,'Lizzie Skevington: what she learnt first']};
 const vid=k=>{const v=VID[k];if(!v)return'';const u=`https://www.youtube.com/watch?v=${v[0]}${v[1]?'&t='+v[1]+'s':''}`;
  return SITE?`<div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?start=${v[1]}&rel=0" title="${esc(v[2])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="why">${esc(v[2])}</p>`:`<a class="vid" href="${u}">Watch it: ${esc(v[2])}</a>`};
 
@@ -414,15 +412,12 @@ const vid=k=>{const v=VID[k];if(!v)return'';const u=`https://www.youtube.com/wat
 function blocks(d,len){
  const short=len==15,fk=ROT[d],f=F[fk];
  const off=(d-dow+7)%7,idx=dayIdx+off;
- const nod=CYCLE[((idx%12)+12)%12];
  const b=lastBpm(),st=LADDER.findIndex(x=>x>b),from=LADDER[Math.max(0,(st<0?11:st)-2)];
  const pr=pairsFor(len,idx);
  const warm=`<p>Daniel Seriff's two-finger warm-up: two fingers on one string, 30 s per pair, strict down-up picking, click or drums ~90 bpm <button class="inl set90">Set click</button></p><div class="pairs">${pr.map(x=>`<span>${x}</span>`).join('')}</div>${dgs(pairDg(pr[0])).replace('class="dgs"','class="dgs pairdg"')}<ol><li>Not a scale: alternate the two fingers on one string, one finger per fret.</li><li>Don't run straight up and back: wander the neck, change strings and positions whenever you like.</li><li>Legato: notes connected, no gaps. Don't overpick.</li><li>Eighths, then triplets or 16ths if it feels easy. Try not looking at the neck.</li></ol><p class="why">The highlighted pair changes every 30 s while the timer runs.${pr.length<12?' The set of pairs rotates daily.':''}</p>${vid('warm')}`;
  const speed=`<p>Bernth's ladder: chromatic, fingers 1-2-3-4, strict down-up picking, all six strings and back.</p>${dgs(ladDg())}<ol><li>Start at <b>${from} bpm</b>, climb 10 bpm a level. Play 16ths throughout (4 notes per click).</li><li>Fretting fingers stay just touching the strings. Hold the pick lightly.</li><li>Log the level where it stops being one clean stream.</li></ol><div class="lad">${LADDER.map(x=>`<button data-b="${x}" class="${x<=b?'ok':''}">${x}</button>`).join('')}</div>${vid('speed')}`;
  const mute=`<p>Kazuki's drill: 16th-note funk strum on G and B string double stops, ~80 bpm, click on <b>2 and 4</b> <button class="inl set24">Set click</button></p>${dgs(muteDg(short))}<ol><li>Index frets both strings; middle rests on D and A, thumb over low E. Mute by releasing pressure.</li><li>Index G fret 5, ring B fret 6: free middle mutes.</li>${short?'':'<li>Ring G fret 9, middle B fret 8: free index mutes.</li><li>Ring and pinky on G and B: free middle mutes.</li>'}</ol><p class="why">Whichever finger is free mutes. Small strum, strings 2–3 only.</p>${vid('mute')}`;
- const fret=fk==='ear'
-  ?`<p>Chord-tone view in <a href="#fretboard">Fretboard</a>: key G, chords 1–7 as 7ths. Find two voicings of each you haven't used.</p>${dgs(vo('Gmaj7','3x44xx','Example: Gmaj7')+vo('Am7','5x55xx','Example: Am7'))}`
-  :`<p>Note of the day: <b>${nod}</b>. Find it on every string with the octave shapes, then run the quiz in <a href="#fretboard">Fretboard</a> (${short?10:20} prompts).</p>${dgs(octDg(nod))}${vid('fret')}`;
+ const fret=`<p>String of the day: <b>${LONGN[strOf(idx)]}</b>. Press Start and find each note in both places on that string, 12 frets apart. Press Done, then go again.</p><div class="drill"></div><p class="why">Go straight to each note. Don't count up from the open string. Check yourself in <a href="#fretboard">Fretboard</a>.</p>${vid('fret')}`;
  let foc;
  if(fk==='rev')foc=`<p>Pick the focus that felt weakest this week (triads, arpeggios, or ear and voicings) and redo its week-${stage+1} drill slowly and cleanly.</p>`;
  else{const w=f.weeks[stage];foc=`<p><b>Week ${stage+1}: ${esc(w[0])}</b></p><ol>${(short?w[1].slice(0,2):w[1]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
@@ -433,6 +428,7 @@ function blocks(d,len){
 function render(el,d,len,live){
  const L=LEN[len],r=blocks(d,len);
  el.innerHTML=r.body.map((h,i)=>`<article class="card" style="--c:var(--c${r.cols[i]})"${live?` id="c${i}"`:''}><header><h3>${r.names[i]}</h3><small>${L[i]} min</small></header><div class="bd">${h}</div></article>`).join('');
+ if(!live)el.querySelectorAll('.drill').forEach(x=>x.remove());
  el.querySelectorAll('.lad button').forEach(x=>x.onclick=()=>setB(+x.dataset.b));
  el.querySelectorAll('.set24').forEach(x=>x.onclick=()=>{setAcc('24');setB(80)});
  el.querySelectorAll('.set90').forEach(x=>x.onclick=()=>{setAcc('all');setB(90)});
@@ -440,7 +436,7 @@ function render(el,d,len,live){
 }
 let cur=null;
 function cards(){T.dg=-1;
- cur=render($('cards'),dow,S.len,true);
+ cur=render($('cards'),dow,S.len,true);drills();
  const L=LEN[S.len],tot=L.reduce((a,b)=>a+b,0);
  $('meta').textContent=cur.f.name+' · week '+(stage+1)+' of 6';
  const step=S.len==30?5:3;
@@ -519,13 +515,12 @@ $('restart').onclick=async()=>{S.start=TK;saveLocal();clearTimeout(pushT);await 
 
 /* ---------- fretboard ---------- */
 const FR=15;
-let mode=ROT[dow]==='ear'?'chord':'note',sel=CYCLE[((dayIdx%12)+12)%12],showAll=mode==='chord',Q=null;
+let mode='note',showAll=false;
 $('mode').value=mode;
-$('note').innerHTML=NOTES.map(n=>`<option${n===sel?' selected':''}>${n}</option>`).join('');
 const kname=k=>(FLATK.includes(k)?FLATN:NOTES)[k];
 $('ckey').innerHTML=NOTES.map((n,i)=>`<option value="${i}"${i===7?' selected':''}>Key ${kname(i)}</option>`).join('');
 $('cdeg').innerHTML=[1,2,3,4,5,6,7].map((r,i)=>`<option value="${i}">Chord ${r}</option>`).join('');
-if(mode==='chord')$('ctyp').value='4';
+if(ROT[dow]==='ear')$('ctyp').value='4';
 function chord(){
  const k=+$('ckey').value,d=+$('cdeg').value,n=+$('ctyp').value,nm=FLATK.includes(k)?FLATN:NOTES;
  const pcs=[0,1,2,3].slice(0,n).map(j=>(k+MAJ[(d+2*j)%7])%12);
@@ -546,32 +541,41 @@ function neck(){
 }
 function draw(){
  const ch=mode==='chord'?chord():null;
- $('noteui').hidden=mode==='chord';$('chordui').hidden=mode!=='chord';$('quiz').hidden=mode==='chord';$('ckeyleg').hidden=mode!=='chord';
+ $('tabdrill').hidden=mode==='chord';$('chordui').hidden=mode!=='chord';$('ckeyleg').hidden=mode!=='chord';
  $('chname').innerHTML=ch?`<b>${esc(ch.name)}</b> · ${esc(ch.notes)}`:'';
- $('showall').textContent=showAll?'Hide':'Show all';
+ $('showall').textContent=showAll?'Hide notes':'Show notes';
  document.querySelectorAll('.cell').forEach(c=>{const s=+c.dataset.s,f=+c.dataset.f,pc=(OPEN[s]+f)%12,sp=c.querySelector('span');
   let on=false,lab='',col='';
-  if(showAll){if(ch){const j=ch.pcs.indexOf(pc);if(j>=0){on=true;lab=TONEL[j];col=TONEC[j]}}else if(NOTES[pc]===sel){on=true;lab=sel}}
-  c.classList.toggle('show',on);sp.textContent=lab;c.style.setProperty('--c',col||'var(--sel)');c.classList.toggle('ask',!!Q&&Q.s===s)});
+  if(showAll){if(ch){const j=ch.pcs.indexOf(pc);if(j>=0){on=true;lab=TONEL[j];col=TONEC[j]}}else if(s===DR.s){on=true;lab=NOTES[pc]}}
+  c.classList.toggle('show',on);sp.textContent=lab;c.style.setProperty('--c',col||'var(--sel)');c.classList.toggle('ask',!ch&&s===DR.s)});
 }
-$('mode').onchange=e=>{mode=e.target.value;if(Q)endQuiz();showAll=mode==='chord';draw()};
-['note','ckey','cdeg','ctyp'].forEach(id=>$(id).onchange=e=>{if(id==='note')sel=e.target.value;showAll=true;draw()});
+$('mode').onchange=e=>{mode=e.target.value;showAll=mode==='chord';draw()};
+['ckey','cdeg','ctyp'].forEach(id=>$(id).onchange=()=>{showAll=true;draw()});
 $('showall').onclick=()=>{showAll=!showAll;draw()};
-function next(){Q.s=Math.floor(Math.random()*6);Q.n=NOTES[Math.floor(Math.random()*12)];Q.t=performance.now();$('ask').textContent=`Find ${Q.n} on the ${SNAME[Q.s]} string`;showAll=false;draw()}
-function endQuiz(){Q=null;$('ask').textContent='';$('quiz').textContent='Start quiz';draw()}
-function pick(s,f,c){
- if(!Q){tone(440*2**((MIDI[s]+f-69)/12),.6,.25);return}
- if(s!==Q.s)return;
- const nn=NOTES[(OPEN[s]+f)%12],ok=nn===Q.n;Q.k++;if(ok){Q.ok++;Q.ms+=performance.now()-Q.t}
- c.classList.add(ok?'hit':'miss');c.querySelector('span').textContent=nn;
- $('score').textContent=`${Q.ok}/${Q.k}${Q.ok?' · avg '+(Q.ms/Q.ok/1000).toFixed(1)+' s':''}`;
- const goal=S.len==15?10:20;
- setTimeout(()=>{document.querySelectorAll('.cell.hit,.cell.miss').forEach(x=>{x.classList.remove('hit','miss');x.querySelector('span').textContent=''});
-  if(Q&&Q.k>=goal){endQuiz();$('ask').textContent='Quiz done'}else if(Q)next()},ok?350:900);
-}
-$('quiz').onclick=()=>{if(Q){endQuiz();$('score').textContent='';return}Q={ok:0,k:0,ms:0};$('quiz').textContent='Stop quiz';$('score').textContent='';next()};
-const RULES=[['Same string','±12 frets.'],['Next string up','5 frets lower; G → B is 4 frets lower.'],['Two strings up','2 frets higher (E→D, A→G); 3 higher when crossing onto or past B (D→B, G→e).'],['Three strings up','3 frets lower from low E; 2 lower from A or D.'],['Low E ↔ high E','Same fret.']];
-$('rules').innerHTML=RULES.map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('');
+const pick=(s,f)=>tone(440*2**((MIDI[s]+f-69)/12),.6,.25);
+
+/* ---------- one-string drill (Brandon D'Eon): 12 random notes against a stopwatch ---------- */
+const DR={s:strOf(dayIdx),notes:[],run:false,t0:0,last:0,msg:'',h:null};
+let BT={};try{BT=JSON.parse(localStorage.getItem('gpd1-drill'))||{}}catch(e){} /* best seconds per string, kept apart from the log */
+const secs=()=>((DR.run?performance.now()-DR.t0:DR.last)/1000).toFixed(1);
+function shuffle(){const a=NOTES.map((n,i)=>Math.random()<.5?n:FLATN[i]);for(let i=11;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drills(){document.querySelectorAll('.drill').forEach(el=>{if(el.firstChild)return;
+  el.innerHTML=`<div class="drow"><select class="ds" aria-label="String">${[5,4,3,2,1,0].map(s=>`<option value="${s}">${LONGN[s]}</option>`).join('')}</select><button class="dgo pri">Start</button><span class="dt">0.0</span><span class="db why" role="status"></span></div><div class="dn">${'<span></span>'.repeat(12)}</div>`;
+  el.querySelector('.ds').onchange=e=>{clearInterval(DR.h);Object.assign(DR,{s:+e.target.value,run:false,notes:[],last:0,msg:''});drawDrill();draw()};
+  el.querySelector('.dgo').onclick=drillGo});
+ drawDrill()}
+function drawDrill(){document.querySelectorAll('.drill').forEach(el=>{
+  el.querySelector('.ds').value=DR.s;el.querySelector('.dgo').textContent=DR.run?'Done':DR.last?'Again':'Start';
+  el.querySelector('.dt').textContent=secs();el.querySelector('.db').textContent=DR.msg||(BT[DR.s]?'Best '+BT[DR.s].toFixed(1)+' s':'');
+  el.querySelector('.dn').classList.toggle('on',DR.run);el.querySelectorAll('.dn span').forEach((x,i)=>x.textContent=DR.notes[i]||'·')})}
+function drillGo(){
+ clearInterval(DR.h);DR.msg='';
+ if(DR.run){DR.last=performance.now()-DR.t0;DR.run=false;const t=Math.round(DR.last/100)/10;
+  /* under 10 s is a misclick, not a round */
+  if(t<10)DR.msg='Too short to count';else if(!BT[DR.s]||t<BT[DR.s]){BT[DR.s]=t;DR.msg='New best!';try{localStorage.setItem('gpd1-drill',JSON.stringify(BT))}catch(e){}}}
+ else{DR.notes=shuffle();DR.run=true;DR.t0=performance.now();DR.h=setInterval(()=>document.querySelectorAll('.drill .dt').forEach(x=>x.textContent=secs()),100);
+  if(mode==='note'&&showAll){showAll=false;draw()}}
+ drawDrill()}
 
 /* ---------- log ---------- */
 function stats(){
