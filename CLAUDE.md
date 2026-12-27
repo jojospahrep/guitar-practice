@@ -21,8 +21,8 @@ Daily blocks (30 min / 15 min):
 - Two-finger warm-up 6 / 3: 30 s per finger pair. All 12 pairs in 30 min,
   6 rotating pairs in 15. Alternate two fingers on one string, wandering
   the neck. Not a scale.
-- Speed ladder 4 / 2: chromatic 1-2-3-4, 50 to 160 bpm in 10s, 16th notes.
-- Muting 5 / 3: funk strum on the G and B strings.
+- Speed ladder 6 / 3: chromatic 1-2-3-4, 50 to 160 bpm in 10s, 16th notes.
+- Muting 3 / 2: funk strum on the G and B strings.
 - Fretboard 5 / 3: note of the day plus quiz, or chord tones on ear days.
 - Focus 10 / 4: Mon/Thu triads, Tue/Fri ear and voicings, Wed/Sat
   arpeggios over Autumn Leaves, Sun review. 6-week progression.

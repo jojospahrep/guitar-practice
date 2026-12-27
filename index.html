@@ -291,7 +291,7 @@ const F={
   ['Outside the key',['Borrowed chords in G: Cm (minor 4) and F (flat 7). Secondary dominant: B7 leading to Em.','Find one of these in a real song by ear.']]]},
  rev:{name:'Review',why:'Sunday: no new material. Go back to whatever felt weakest this week.',weeks:[]}
 };
-const LEN={30:[6,4,5,5,10],15:[3,2,3,3,4]};
+const LEN={30:[6,6,3,5,10],15:[3,3,2,3,4]};
 const PAIRS=['1-2','1-3','1-4','2-3','2-4','3-4','2-1','3-1','4-1','3-2','4-2','4-3'];
 const NB=5;
 const pairsFor=(len,idx)=>{const n=Math.min(12,LEN[len][0]*2),o=((idx*n)%12+12)%12;return Array.from({length:n},(_,i)=>PAIRS[(o+i)%12])};
