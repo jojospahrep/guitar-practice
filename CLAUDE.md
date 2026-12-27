@@ -57,6 +57,8 @@ Not from the videos: the 6-week steps, day order, block lengths and
 fretboard diagrams are Claude's. 16ths on the ladder are a guess.
 
 # Code notes
+- Tab icon: a guitar pick. favicon.svg is the source; favicon.png and
+  apple-touch-icon.png (phone home screen) are exported from it.
 - Main data near the top of the script: LEN (block minutes), ROT (focus by
   weekday, Sunday first), F (6-week content), PAIRS, LADDER.
 - Diagrams: dg(), DIAG. Videos: VID (id, start second, label), vid().
